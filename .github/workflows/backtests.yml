@@ -110,14 +110,6 @@ jobs:
           - 20240101-20240201
     steps:
       - uses: actions/checkout@v5
-      - name: Inject Proxy Config
-        env:
-          PROXY: ${{ secrets.FREQTRADE_PROXY }}
-        run: |
-          jq --arg proxy "$PROXY" \
-            '.exchange.ccxt_config = { http_proxy: $proxy }' \
-            configs/proxy-binance.json > tmp.json && mv tmp.json configs/proxy-binance.json
-
       - name: Pull docker image
         run: |
           docker pull ghcr.io/iterativv/ci-strategy-backtesting:latest
@@ -190,14 +182,6 @@ jobs:
           - 20240101-20240201
     steps:
       - uses: actions/checkout@v5
-      - name: Inject Proxy Config
-        env:
-          PROXY: ${{ secrets.FREQTRADE_PROXY2 }}
-        run: |
-          jq --arg proxy "$PROXY" \
-            '.exchange.ccxt_config = { http_proxy: $proxy }' \
-            configs/proxy-binance.json > tmp.json && mv tmp.json configs/proxy-binance.json
-
       - name: Pull docker image
         run: |
           docker pull ghcr.io/iterativv/ci-strategy-backtesting:latest

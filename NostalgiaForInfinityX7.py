@@ -71,13 +71,13 @@ class NostalgiaForInfinityX7(IStrategy):
   def version(self) -> str:
     return "v17.3.33"
 
-  stoploss = -0.99
+  stoploss = -0.08  # 8% 최대 손실 제한 (기존 -0.99에서 대폭 강화)
 
-  # Trailing stoploss (not used)
-  trailing_stop = False
+  # Trailing stoploss (활성화하여 수익 보호)
+  trailing_stop = True  # 트레일링 스탑 활성화
   trailing_only_offset_is_reached = True
-  trailing_stop_positive = 0.01
-  trailing_stop_positive_offset = 0.03
+  trailing_stop_positive = 0.02  # 2% 이익 시 트레일링 시작
+  trailing_stop_positive_offset = 0.04  # 4% 이익 도달 후 트레일링 적용
 
   use_custom_stoploss = False
   stoploss_on_exchange = False
@@ -185,16 +185,17 @@ class NostalgiaForInfinityX7(IStrategy):
   futures_max_open_trades_short = 0
 
   # Based on the the first entry (regardless of rebuys)
-  stop_threshold_spot = 0.10
-  stop_threshold_futures = 0.10
-  stop_threshold_doom_spot = 0.20
-  stop_threshold_doom_futures = 0.20
-  stop_threshold_spot_rebuy = 1.0
-  stop_threshold_futures_rebuy = 1.0
-  stop_threshold_rapid_spot = 0.20
-  stop_threshold_rapid_futures = 0.20
-  stop_threshold_scalp_spot = 0.20
-  stop_threshold_scalp_futures = 0.20
+  # [수정됨] 손절 임계값 대폭 강화 - Risk:Reward 개선
+  stop_threshold_spot = 0.05  # 10% → 5%
+  stop_threshold_futures = 0.05  # 10% → 5%
+  stop_threshold_doom_spot = 0.06  # 20% → 6% (핵심 수정)
+  stop_threshold_doom_futures = 0.08  # 20% → 8%
+  stop_threshold_spot_rebuy = 0.15  # 100% → 15%
+  stop_threshold_futures_rebuy = 0.20  # 100% → 20%
+  stop_threshold_rapid_spot = 0.06  # 20% → 6%
+  stop_threshold_rapid_futures = 0.08  # 20% → 8%
+  stop_threshold_scalp_spot = 0.05  # 20% → 5%
+  stop_threshold_scalp_futures = 0.06  # 20% → 6%
 
   # user specified fees to be used for profit calculations
   custom_fee_open_rate = None
@@ -217,88 +218,89 @@ class NostalgiaForInfinityX7(IStrategy):
   grinding_v1_max_stake = 1.0  # ratio of first entry
   derisk_use_grind_stops = False
 
-  grind_1_stop_grinds_spot = -0.50
-  grind_1_profit_threshold_spot = 0.018
+  # [수정됨] grind 설정 - 손절 강화(-50% → -12%), 익절 상향(1.8% → 2.5%)
+  grind_1_stop_grinds_spot = -0.12  # -50% → -12%
+  grind_1_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   grind_1_stakes_spot = [0.24, 0.26, 0.28]
-  grind_1_sub_thresholds_spot = [-0.12, -0.16, -0.20]
+  grind_1_sub_thresholds_spot = [-0.06, -0.08, -0.10]  # 더 빠른 진입
 
-  grind_1_stop_grinds_futures = -0.50
-  grind_1_profit_threshold_futures = 0.018
+  grind_1_stop_grinds_futures = -0.15  # -50% → -15%
+  grind_1_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   grind_1_stakes_futures = [0.24, 0.26, 0.28]
-  grind_1_sub_thresholds_futures = [-0.12, -0.16, -0.20]
+  grind_1_sub_thresholds_futures = [-0.06, -0.08, -0.10]
 
-  grind_2_stop_grinds_spot = -0.50
-  grind_2_profit_threshold_spot = 0.018
+  grind_2_stop_grinds_spot = -0.12
+  grind_2_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   grind_2_stakes_spot = [0.20, 0.24, 0.28]
-  grind_2_sub_thresholds_spot = [-0.12, -0.16, -0.20]
+  grind_2_sub_thresholds_spot = [-0.06, -0.08, -0.10]
 
-  grind_2_stop_grinds_futures = -0.50
-  grind_2_profit_threshold_futures = 0.018
+  grind_2_stop_grinds_futures = -0.15
+  grind_2_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   grind_2_stakes_futures = [0.20, 0.24, 0.28]
-  grind_2_sub_thresholds_futures = [-0.12, -0.16, -0.20]
+  grind_2_sub_thresholds_futures = [-0.06, -0.08, -0.10]
 
-  grind_3_stop_grinds_spot = -0.50
-  grind_3_profit_threshold_spot = 0.018
+  grind_3_stop_grinds_spot = -0.12
+  grind_3_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   grind_3_stakes_spot = [0.20, 0.22, 0.24]
-  grind_3_sub_thresholds_spot = [-0.12, -0.16, -0.20]
+  grind_3_sub_thresholds_spot = [-0.06, -0.08, -0.10]
 
-  grind_3_stop_grinds_futures = -0.50
-  grind_3_profit_threshold_futures = 0.018
+  grind_3_stop_grinds_futures = -0.15
+  grind_3_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   grind_3_stakes_futures = [0.20, 0.22, 0.24]
-  grind_3_sub_thresholds_futures = [-0.12, -0.16, -0.20]
+  grind_3_sub_thresholds_futures = [-0.06, -0.08, -0.10]
 
-  grind_4_stop_grinds_spot = -0.50
-  grind_4_profit_threshold_spot = 0.018
+  grind_4_stop_grinds_spot = -0.12
+  grind_4_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   grind_4_stakes_spot = [0.20, 0.22, 0.24]
-  grind_4_sub_thresholds_spot = [-0.12, -0.16, -0.20]
+  grind_4_sub_thresholds_spot = [-0.06, -0.08, -0.10]
 
-  grind_4_stop_grinds_futures = -0.50
-  grind_4_profit_threshold_futures = 0.018
+  grind_4_stop_grinds_futures = -0.15
+  grind_4_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   grind_4_stakes_futures = [0.20, 0.22, 0.24]
-  grind_4_sub_thresholds_futures = [-0.12, -0.16, -0.20]
+  grind_4_sub_thresholds_futures = [-0.06, -0.08, -0.10]
 
-  grind_5_stop_grinds_spot = -0.50
-  grind_5_profit_threshold_spot = 0.048
+  grind_5_stop_grinds_spot = -0.12
+  grind_5_profit_threshold_spot = 0.05  # 4.8% → 5%
   grind_5_stakes_spot = [0.20, 0.22, 0.24]
-  grind_5_sub_thresholds_spot = [-0.12, -0.16, -0.20]
+  grind_5_sub_thresholds_spot = [-0.06, -0.08, -0.10]
 
-  grind_5_stop_grinds_futures = -0.50
-  grind_5_profit_threshold_futures = 0.048
+  grind_5_stop_grinds_futures = -0.15
+  grind_5_profit_threshold_futures = 0.05  # 4.8% → 5%
   grind_5_stakes_futures = [0.20, 0.22, 0.24]
-  grind_5_sub_thresholds_futures = [-0.12, -0.16, -0.20]
+  grind_5_sub_thresholds_futures = [-0.06, -0.08, -0.10]
 
-  grind_6_stop_grinds_spot = -0.50
-  grind_6_profit_threshold_spot = 0.018
+  grind_6_stop_grinds_spot = -0.12
+  grind_6_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   grind_6_stakes_spot = [0.10, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18]
-  grind_6_sub_thresholds_spot = [-0.03, -0.08, -0.10, -0.12, -0.14, -0.16, -0.18, -0.20, -0.22]
+  grind_6_sub_thresholds_spot = [-0.02, -0.04, -0.05, -0.06, -0.07, -0.08, -0.09, -0.10, -0.11]
 
-  grind_6_stop_grinds_futures = -0.50
-  grind_6_profit_threshold_futures = 0.018
+  grind_6_stop_grinds_futures = -0.15
+  grind_6_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   grind_6_stakes_futures = [0.10, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18]
-  grind_6_sub_thresholds_futures = [-0.03, -0.08, -0.10, -0.12, -0.14, -0.16, -0.18, -0.20, -0.22]
+  grind_6_sub_thresholds_futures = [-0.02, -0.04, -0.05, -0.06, -0.07, -0.08, -0.09, -0.10, -0.11]
 
-  grind_1_derisk_1_stop_grinds_spot = -0.50
-  grind_1_derisk_1_profit_threshold_spot = 0.018
+  grind_1_derisk_1_stop_grinds_spot = -0.12
+  grind_1_derisk_1_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   grind_1_derisk_1_stakes_spot = [0.20, 0.24, 0.28]
-  grind_1_derisk_1_sub_thresholds_spot = [-0.12, -0.16, -0.20]
+  grind_1_derisk_1_sub_thresholds_spot = [-0.06, -0.08, -0.10]
 
-  grind_1_derisk_1_stop_grinds_futures = -0.50
-  grind_1_derisk_1_profit_threshold_futures = 0.018
+  grind_1_derisk_1_stop_grinds_futures = -0.15
+  grind_1_derisk_1_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   grind_1_derisk_1_stakes_futures = [0.20, 0.24, 0.28]
-  grind_1_derisk_1_sub_thresholds_futures = [-0.12, -0.16, -0.20]
+  grind_1_derisk_1_sub_thresholds_futures = [-0.06, -0.08, -0.10]
 
-  grind_2_derisk_1_stop_grinds_spot = -0.50
-  grind_2_derisk_1_profit_threshold_spot = 0.018
+  grind_2_derisk_1_stop_grinds_spot = -0.12
+  grind_2_derisk_1_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   grind_2_derisk_1_stakes_spot = [0.20, 0.24, 0.28]
-  grind_2_derisk_1_sub_thresholds_spot = [-0.12, -0.16, -0.20]
+  grind_2_derisk_1_sub_thresholds_spot = [-0.06, -0.08, -0.10]
 
-  grind_2_derisk_1_stop_grinds_futures = -0.50
-  grind_2_derisk_1_profit_threshold_futures = 0.018
+  grind_2_derisk_1_stop_grinds_futures = -0.15
+  grind_2_derisk_1_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   grind_2_derisk_1_stakes_futures = [0.20, 0.24, 0.28]
-  grind_2_derisk_1_sub_thresholds_futures = [-0.12, -0.16, -0.20]
+  grind_2_derisk_1_sub_thresholds_futures = [-0.06, -0.08, -0.10]
 
-  grinds_stop_spot = -0.12
-  grinds_stop_futures = -0.12
+  grinds_stop_spot = -0.08  # -12% → -8%
+  grinds_stop_futures = -0.10  # -12% → -10%
 
   # Non rebuy modes
   regular_mode_stake_multiplier_spot = [1.0]
@@ -307,180 +309,187 @@ class NostalgiaForInfinityX7(IStrategy):
 
   regular_mode_rebuy_stakes_spot = [0.10, 0.10, 0.10]
   regular_mode_rebuy_thresholds_spot = [-0.12, -0.14, -0.16]
+  # [수정됨] regular_mode_grind spot - 손절 강화, 익절 상향
   regular_mode_grind_1_stakes_spot = [0.22, 0.24, 0.26]
-  regular_mode_grind_1_thresholds_spot = [-0.06, -0.10, -0.12]
-  regular_mode_grind_1_stop_grinds_spot = -0.20
-  regular_mode_grind_1_profit_threshold_spot = 0.018
+  regular_mode_grind_1_thresholds_spot = [-0.04, -0.06, -0.08]  # 더 타이트한 진입
+  regular_mode_grind_1_stop_grinds_spot = -0.10  # -20% → -10%
+  regular_mode_grind_1_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   regular_mode_grind_2_stakes_spot = [0.14, 0.20, 0.26]
-  regular_mode_grind_2_thresholds_spot = [-0.04, -0.10, -0.12]
-  regular_mode_grind_2_stop_grinds_spot = -0.20
-  regular_mode_grind_2_profit_threshold_spot = 0.018
+  regular_mode_grind_2_thresholds_spot = [-0.03, -0.06, -0.08]
+  regular_mode_grind_2_stop_grinds_spot = -0.10
+  regular_mode_grind_2_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   regular_mode_grind_3_stakes_spot = [0.18, 0.20, 0.22]
-  regular_mode_grind_3_thresholds_spot = [-0.03, -0.10, -0.12]
-  regular_mode_grind_3_stop_grinds_spot = -0.20
-  regular_mode_grind_3_profit_threshold_spot = 0.018
+  regular_mode_grind_3_thresholds_spot = [-0.02, -0.05, -0.08]
+  regular_mode_grind_3_stop_grinds_spot = -0.10
+  regular_mode_grind_3_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   regular_mode_grind_4_stakes_spot = [0.18, 0.20, 0.22]
-  regular_mode_grind_4_thresholds_spot = [-0.03, -0.10, -0.12]
-  regular_mode_grind_4_stop_grinds_spot = -0.20
-  regular_mode_grind_4_profit_threshold_spot = 0.018
+  regular_mode_grind_4_thresholds_spot = [-0.02, -0.05, -0.08]
+  regular_mode_grind_4_stop_grinds_spot = -0.10
+  regular_mode_grind_4_profit_threshold_spot = 0.025  # 1.8% → 2.5%
   regular_mode_grind_5_stakes_spot = [0.18, 0.20, 0.22]
-  regular_mode_grind_5_thresholds_spot = [-0.03, -0.10, -0.12]
-  regular_mode_grind_5_stop_grinds_spot = -0.20
-  regular_mode_grind_5_profit_threshold_spot = 0.048
+  regular_mode_grind_5_thresholds_spot = [-0.02, -0.05, -0.08]
+  regular_mode_grind_5_stop_grinds_spot = -0.10
+  regular_mode_grind_5_profit_threshold_spot = 0.05  # 4.8% → 5%
   regular_mode_grind_6_stakes_spot = [0.05, 0.057, 0.065, 0.074, 0.084, 0.095, 0.107, 0.121, 0.137]
-  regular_mode_grind_6_thresholds_spot = [-0.025, -0.05, -0.06, -0.07, -0.08, -0.09, -0.10, -0.11, -0.12]
-  regular_mode_grind_6_stop_grinds_spot = -0.20
-  regular_mode_grind_6_profit_threshold_spot = 0.018
-  regular_mode_derisk_1_spot = -0.24
-  regular_mode_derisk_1_spot_old = -0.80
-  regular_mode_derisk_1_reentry_spot = -0.08
-  regular_mode_derisk_spot = -0.24
-  regular_mode_derisk_spot_old = -1.60
-  regular_mode_derisk_1_scalp_mode_spot = -0.05
+  regular_mode_grind_6_thresholds_spot = [-0.02, -0.03, -0.04, -0.05, -0.06, -0.07, -0.08, -0.09, -0.10]
+  regular_mode_grind_6_stop_grinds_spot = -0.10
+  regular_mode_grind_6_profit_threshold_spot = 0.025  # 1.8% → 2.5%
+  # [수정됨] regular_mode_derisk 강화 (24% → 8%)
+  regular_mode_derisk_1_spot = -0.08  # -24% → -8%
+  regular_mode_derisk_1_spot_old = -0.12  # -80% → -12%
+  regular_mode_derisk_1_reentry_spot = -0.04  # -8% → -4%
+  regular_mode_derisk_spot = -0.08  # -24% → -8%
+  regular_mode_derisk_spot_old = -0.15  # -160% → -15%
+  regular_mode_derisk_1_scalp_mode_spot = -0.03  # -5% → -3%
 
+  # [수정됨] regular_mode_grind futures - 손절 강화, 익절 상향
   regular_mode_rebuy_stakes_futures = [0.10, 0.10, 0.10]
-  regular_mode_rebuy_thresholds_futures = [-0.12, -0.14, -0.16]
+  regular_mode_rebuy_thresholds_futures = [-0.08, -0.10, -0.12]  # 더 타이트한 진입
   regular_mode_grind_1_stakes_futures = [0.22, 0.24, 0.26]
-  regular_mode_grind_1_thresholds_futures = [-0.06, -0.10, -0.12]
-  regular_mode_grind_1_stop_grinds_futures = -0.20
-  regular_mode_grind_1_profit_threshold_futures = 0.018
+  regular_mode_grind_1_thresholds_futures = [-0.04, -0.06, -0.08]
+  regular_mode_grind_1_stop_grinds_futures = -0.12  # -20% → -12%
+  regular_mode_grind_1_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   regular_mode_grind_2_stakes_futures = [0.14, 0.20, 0.26]
-  regular_mode_grind_2_thresholds_futures = [-0.04, -0.10, -0.12]
-  regular_mode_grind_2_stop_grinds_futures = -0.20
-  regular_mode_grind_2_profit_threshold_futures = 0.018
+  regular_mode_grind_2_thresholds_futures = [-0.03, -0.06, -0.08]
+  regular_mode_grind_2_stop_grinds_futures = -0.12
+  regular_mode_grind_2_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   regular_mode_grind_3_stakes_futures = [0.18, 0.20, 0.22]
-  regular_mode_grind_3_thresholds_futures = [-0.03, -0.10, -0.12]
-  regular_mode_grind_3_stop_grinds_futures = -0.20
-  regular_mode_grind_3_profit_threshold_futures = 0.018
+  regular_mode_grind_3_thresholds_futures = [-0.02, -0.05, -0.08]
+  regular_mode_grind_3_stop_grinds_futures = -0.12
+  regular_mode_grind_3_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   regular_mode_grind_4_stakes_futures = [0.18, 0.20, 0.22]
-  regular_mode_grind_4_thresholds_futures = [-0.03, -0.10, -0.12]
-  regular_mode_grind_4_stop_grinds_futures = -0.20
-  regular_mode_grind_4_profit_threshold_futures = 0.018
+  regular_mode_grind_4_thresholds_futures = [-0.02, -0.05, -0.08]
+  regular_mode_grind_4_stop_grinds_futures = -0.12
+  regular_mode_grind_4_profit_threshold_futures = 0.025  # 1.8% → 2.5%
   regular_mode_grind_5_stakes_futures = [0.18, 0.20, 0.22]
-  regular_mode_grind_5_thresholds_futures = [-0.03, -0.10, -0.12]
-  regular_mode_grind_5_stop_grinds_futures = -0.20
-  regular_mode_grind_5_profit_threshold_futures = 0.048
+  regular_mode_grind_5_thresholds_futures = [-0.02, -0.05, -0.08]
+  regular_mode_grind_5_stop_grinds_futures = -0.12
+  regular_mode_grind_5_profit_threshold_futures = 0.05  # 4.8% → 5%
   regular_mode_grind_6_stakes_futures = [0.05, 0.057, 0.065, 0.074, 0.084, 0.095, 0.107, 0.121, 0.137]
-  regular_mode_grind_6_thresholds_futures = [-0.025, -0.05, -0.06, -0.07, -0.08, -0.09, -0.10, -0.11, -0.12]
-  regular_mode_grind_6_stop_grinds_futures = -0.20
-  regular_mode_grind_6_profit_threshold_futures = 0.018
-  regular_mode_derisk_1_futures = -0.60
-  regular_mode_derisk_1_futures_old = -0.80
-  regular_mode_derisk_1_reentry_futures = -0.08  # without leverage
-  regular_mode_derisk_futures = -0.60
-  regular_mode_derisk_futures_old = -1.20
-  regular_mode_derisk_1_scalp_mode_futures = -0.05
+  regular_mode_grind_6_thresholds_futures = [-0.02, -0.03, -0.04, -0.05, -0.06, -0.07, -0.08, -0.09, -0.10]
+  regular_mode_grind_6_stop_grinds_futures = -0.12
+  regular_mode_grind_6_profit_threshold_futures = 0.025  # 1.8% → 2.5%
+  # [수정됨] regular_mode_derisk futures 강화
+  regular_mode_derisk_1_futures = -0.10  # -60% → -10%
+  regular_mode_derisk_1_futures_old = -0.15  # -80% → -15%
+  regular_mode_derisk_1_reentry_futures = -0.05  # -8% → -5% (without leverage)
+  regular_mode_derisk_futures = -0.10  # -60% → -10%
+  regular_mode_derisk_futures_old = -0.18  # -120% → -18%
+  regular_mode_derisk_1_scalp_mode_futures = -0.04  # -5% → -4%
 
   # Grinding v2
   grinding_v2_max_stake = 1.0  # ratio of first entry
   grinding_v2_max_grinds_and_buybacks = 20  # current open
 
+  # [수정됨] grinding_v2 derisk level - 더 타이트한 손절
   grinding_v2_derisk_level_1_enable = True
-  grinding_v2_derisk_level_1_spot = [-0.06, -0.15]
-  grinding_v2_derisk_level_1_futures = [-0.18, -0.35]
+  grinding_v2_derisk_level_1_spot = [-0.03, -0.06]  # [-6%, -15%] → [-3%, -6%]
+  grinding_v2_derisk_level_1_futures = [-0.05, -0.10]  # [-18%, -35%] → [-5%, -10%]
   grinding_v2_derisk_level_2_enable = True
-  grinding_v2_derisk_level_2_spot = [-0.08, -0.18]
-  grinding_v2_derisk_level_2_futures = [-0.16, -0.54]
+  grinding_v2_derisk_level_2_spot = [-0.04, -0.07]  # [-8%, -18%] → [-4%, -7%]
+  grinding_v2_derisk_level_2_futures = [-0.06, -0.12]  # [-16%, -54%] → [-6%, -12%]
   grinding_v2_derisk_level_3_enable = True
-  grinding_v2_derisk_level_3_spot = [-0.10, -0.20]
-  grinding_v2_derisk_level_3_futures = [-0.30, -0.60]
+  grinding_v2_derisk_level_3_spot = [-0.05, -0.08]  # [-10%, -20%] → [-5%, -8%]
+  grinding_v2_derisk_level_3_futures = [-0.08, -0.15]  # [-30%, -60%] → [-8%, -15%]
   grinding_v2_derisk_level_1_stake_spot = 0.20
   grinding_v2_derisk_level_1_stake_futures = 0.20
   grinding_v2_derisk_level_2_stake_spot = 0.30
   grinding_v2_derisk_level_2_stake_futures = 0.30
   grinding_v2_derisk_level_3_stake_spot = 0.50
   grinding_v2_derisk_level_3_stake_futures = 0.50
-  grinding_v2_derisk_global_enable = False
-  grinding_v2_derisk_global_spot = -0.10
-  grinding_v2_derisk_global_futures = -0.30
+  grinding_v2_derisk_global_enable = True  # 글로벌 derisk 활성화
+  grinding_v2_derisk_global_spot = -0.06  # -10% → -6%
+  grinding_v2_derisk_global_futures = -0.10  # -30% → -10%
 
+  # [수정됨] grinding_v2 - 손절 강화, 익절 상향
   grinding_v2_grind_1_enable = True
   grinding_v2_grind_1_stakes_spot = [0.20, 0.22, 0.24, 0.26, 0.28]
-  grinding_v2_grind_1_thresholds_spot = [-0.06, -0.07, -0.08, -0.09, -0.10]
+  grinding_v2_grind_1_thresholds_spot = [-0.03, -0.04, -0.05, -0.06, -0.07]  # 더 타이트한 진입
   grinding_v2_grind_1_stakes_futures = [0.20, 0.22, 0.24, 0.26, 0.28]
-  grinding_v2_grind_1_thresholds_futures = [-0.06, -0.07, -0.08, -0.09, -0.10]
-  grinding_v2_grind_1_profit_threshold_spot = 0.02
-  grinding_v2_grind_1_profit_threshold_futures = 0.02
+  grinding_v2_grind_1_thresholds_futures = [-0.03, -0.04, -0.05, -0.06, -0.07]
+  grinding_v2_grind_1_profit_threshold_spot = 0.025  # 2% → 2.5%
+  grinding_v2_grind_1_profit_threshold_futures = 0.025
   grinding_v2_grind_1_use_derisk = True
-  grinding_v2_grind_1_derisk_spot = -0.26
-  grinding_v2_grind_1_derisk_futures = -0.26
+  grinding_v2_grind_1_derisk_spot = -0.08  # -26% → -8%
+  grinding_v2_grind_1_derisk_futures = -0.10  # -26% → -10%
 
   grinding_v2_grind_2_enable = True
   grinding_v2_grind_2_stakes_spot = [0.10, 0.12, 0.14, 0.16, 0.18]
-  grinding_v2_grind_2_thresholds_spot = [-0.06, -0.07, -0.08, -0.09, -0.10]
+  grinding_v2_grind_2_thresholds_spot = [-0.03, -0.04, -0.05, -0.06, -0.07]
   grinding_v2_grind_2_stakes_futures = [0.10, 0.12, 0.14, 0.16, 0.18]
-  grinding_v2_grind_2_thresholds_futures = [-0.06, -0.07, -0.08, -0.09, -0.10]
-  grinding_v2_grind_2_profit_threshold_spot = 0.02
-  grinding_v2_grind_2_profit_threshold_futures = 0.02
+  grinding_v2_grind_2_thresholds_futures = [-0.03, -0.04, -0.05, -0.06, -0.07]
+  grinding_v2_grind_2_profit_threshold_spot = 0.025  # 2% → 2.5%
+  grinding_v2_grind_2_profit_threshold_futures = 0.025
   grinding_v2_grind_2_use_derisk = True
-  grinding_v2_grind_2_derisk_spot = -0.26
-  grinding_v2_grind_2_derisk_futures = -0.26
+  grinding_v2_grind_2_derisk_spot = -0.08  # -26% → -8%
+  grinding_v2_grind_2_derisk_futures = -0.10
 
   grinding_v2_grind_3_enable = True
   grinding_v2_grind_3_stakes_spot = [0.10, 0.12, 0.14, 0.16, 0.18]
-  grinding_v2_grind_3_thresholds_spot = [-0.06, -0.07, -0.08, -0.09, -0.10]
+  grinding_v2_grind_3_thresholds_spot = [-0.03, -0.04, -0.05, -0.06, -0.07]
   grinding_v2_grind_3_stakes_futures = [0.10, 0.12, 0.14, 0.16, 0.18]
-  grinding_v2_grind_3_thresholds_futures = [-0.06, -0.07, -0.08, -0.09, -0.10]
-  grinding_v2_grind_3_profit_threshold_spot = 0.02
-  grinding_v2_grind_3_profit_threshold_futures = 0.02
+  grinding_v2_grind_3_thresholds_futures = [-0.03, -0.04, -0.05, -0.06, -0.07]
+  grinding_v2_grind_3_profit_threshold_spot = 0.025  # 2% → 2.5%
+  grinding_v2_grind_3_profit_threshold_futures = 0.025  # 2% → 2.5%
   grinding_v2_grind_3_use_derisk = True
-  grinding_v2_grind_3_derisk_spot = -0.26
-  grinding_v2_grind_3_derisk_futures = -0.26
+  grinding_v2_grind_3_derisk_spot = -0.08  # -26% → -8%
+  grinding_v2_grind_3_derisk_futures = -0.10
 
   grinding_v2_grind_4_enable = True
   grinding_v2_grind_4_stakes_spot = [0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11]
-  grinding_v2_grind_4_thresholds_spot = [-0.06, -0.07, -0.09, -0.12, -0.16, -0.21, -0.27]
+  grinding_v2_grind_4_thresholds_spot = [-0.03, -0.04, -0.05, -0.06, -0.07, -0.08, -0.09]  # 더 타이트한 진입
   grinding_v2_grind_4_stakes_futures = [0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11]
-  grinding_v2_grind_4_thresholds_futures = [-0.06, -0.07, -0.09, -0.12, -0.16, -0.21, -0.27]
-  grinding_v2_grind_4_profit_threshold_spot = 0.10
-  grinding_v2_grind_4_profit_threshold_futures = 0.10
+  grinding_v2_grind_4_thresholds_futures = [-0.03, -0.04, -0.05, -0.06, -0.07, -0.08, -0.09]
+  grinding_v2_grind_4_profit_threshold_spot = 0.05  # 10% → 5%
+  grinding_v2_grind_4_profit_threshold_futures = 0.05
   grinding_v2_grind_4_use_derisk = True
-  grinding_v2_grind_4_derisk_spot = -0.26
-  grinding_v2_grind_4_derisk_futures = -0.26
+  grinding_v2_grind_4_derisk_spot = -0.08  # -26% → -8%
+  grinding_v2_grind_4_derisk_futures = -0.10
 
   grinding_v2_grind_5_enable = True
   grinding_v2_grind_5_stakes_spot = [0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11]
-  grinding_v2_grind_5_thresholds_spot = [-0.06, -0.07, -0.09, -0.12, -0.16, -0.21, -0.27]
+  grinding_v2_grind_5_thresholds_spot = [-0.03, -0.04, -0.05, -0.06, -0.07, -0.08, -0.09]
   grinding_v2_grind_5_stakes_futures = [0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11]
-  grinding_v2_grind_5_thresholds_futures = [-0.06, -0.07, -0.09, -0.12, -0.16, -0.21, -0.27]
-  grinding_v2_grind_5_profit_threshold_spot = 0.10
-  grinding_v2_grind_5_profit_threshold_futures = 0.10
+  grinding_v2_grind_5_thresholds_futures = [-0.03, -0.04, -0.05, -0.06, -0.07, -0.08, -0.09]
+  grinding_v2_grind_5_profit_threshold_spot = 0.05  # 10% → 5%
+  grinding_v2_grind_5_profit_threshold_futures = 0.05
   grinding_v2_grind_5_use_derisk = True
-  grinding_v2_grind_5_derisk_spot = -0.26
-  grinding_v2_grind_5_derisk_futures = -0.26
+  grinding_v2_grind_5_derisk_spot = -0.08  # -26% → -8%
+  grinding_v2_grind_5_derisk_futures = -0.10
 
+  # [수정됨] buyback derisk 강화
   grinding_v2_buyback_1_enable = True
   grinding_v2_buyback_1_stake_spot = 0.10
   grinding_v2_buyback_1_stake_futures = 0.10
-  grinding_v2_buyback_1_distance_ratio_spot = -0.06
-  grinding_v2_buyback_1_distance_ratio_futures = -0.06
-  grinding_v2_buyback_1_profit_threshold_spot = 0.05
-  grinding_v2_buyback_1_profit_threshold_futures = 0.05
+  grinding_v2_buyback_1_distance_ratio_spot = -0.04  # -6% → -4%
+  grinding_v2_buyback_1_distance_ratio_futures = -0.04
+  grinding_v2_buyback_1_profit_threshold_spot = 0.03  # 5% → 3%
+  grinding_v2_buyback_1_profit_threshold_futures = 0.03
   grinding_v2_buyback_1_use_derisk = True
-  grinding_v2_buyback_1_derisk_spot = -0.26
-  grinding_v2_buyback_1_derisk_futures = -0.26
+  grinding_v2_buyback_1_derisk_spot = -0.08  # -26% → -8%
+  grinding_v2_buyback_1_derisk_futures = -0.10
 
   grinding_v2_buyback_2_enable = True
   grinding_v2_buyback_2_stake_spot = 0.10
   grinding_v2_buyback_2_stake_futures = 0.10
-  grinding_v2_buyback_2_distance_ratio_spot = -0.12
-  grinding_v2_buyback_2_distance_ratio_futures = -0.12
-  grinding_v2_buyback_2_profit_threshold_spot = 0.05
-  grinding_v2_buyback_2_profit_threshold_futures = 0.05
+  grinding_v2_buyback_2_distance_ratio_spot = -0.06  # -12% → -6%
+  grinding_v2_buyback_2_distance_ratio_futures = -0.06
+  grinding_v2_buyback_2_profit_threshold_spot = 0.03  # 5% → 3%
+  grinding_v2_buyback_2_profit_threshold_futures = 0.03
   grinding_v2_buyback_2_use_derisk = True
-  grinding_v2_buyback_2_derisk_spot = -0.26
-  grinding_v2_buyback_2_derisk_futures = -0.26
+  grinding_v2_buyback_2_derisk_spot = -0.08  # -26% → -8%
+  grinding_v2_buyback_2_derisk_futures = -0.10
 
   grinding_v2_buyback_3_enable = True
   grinding_v2_buyback_3_stake_spot = 0.10
   grinding_v2_buyback_3_stake_futures = 0.10
-  grinding_v2_buyback_3_distance_ratio_spot = -0.16
-  grinding_v2_buyback_3_distance_ratio_futures = -0.16
-  grinding_v2_buyback_3_profit_threshold_spot = 0.05
-  grinding_v2_buyback_3_profit_threshold_futures = 0.05
+  grinding_v2_buyback_3_distance_ratio_spot = -0.08  # -16% → -8%
+  grinding_v2_buyback_3_distance_ratio_futures = -0.08
+  grinding_v2_buyback_3_profit_threshold_spot = 0.03  # 5% → 3%
+  grinding_v2_buyback_3_profit_threshold_futures = 0.03
   grinding_v2_buyback_3_use_derisk = True
-  grinding_v2_buyback_3_derisk_spot = -0.26
-  grinding_v2_buyback_3_derisk_futures = -0.26
+  grinding_v2_buyback_3_derisk_spot = -0.08  # -26% → -8%
+  grinding_v2_buyback_3_derisk_futures = -0.10
 
   # System v3
   system_v3_name = "system_v3"
@@ -491,32 +500,35 @@ class NostalgiaForInfinityX7(IStrategy):
   system_v3_max_stake = 1.0  # ratio of first entry
   system_v3_1_max_stake = 3.0  # ratio of first entry
 
-  system_v3_stop_threshold_doom_spot = 0.14
-  system_v3_stop_threshold_doom_futures = 0.35
-  system_v3_stop_threshold_spot_rebuy = 0.70
-  system_v3_stop_threshold_futures_rebuy = 1.75
-  system_v3_stop_threshold_rapid_spot = 0.14
-  system_v3_stop_threshold_rapid_futures = 0.35
-  system_v3_stop_threshold_scalp_spot = 0.14
-  system_v3_stop_threshold_scalp_futures = 0.35
+  # [수정됨] system_v3 손절 임계값 강화
+  system_v3_stop_threshold_doom_spot = 0.06  # 14% → 6%
+  system_v3_stop_threshold_doom_futures = 0.10  # 35% → 10%
+  system_v3_stop_threshold_spot_rebuy = 0.12  # 70% → 12%
+  system_v3_stop_threshold_futures_rebuy = 0.18  # 175% → 18%
+  system_v3_stop_threshold_rapid_spot = 0.05  # 14% → 5%
+  system_v3_stop_threshold_rapid_futures = 0.08  # 35% → 8%
+  system_v3_stop_threshold_scalp_spot = 0.04  # 14% → 4%
+  system_v3_stop_threshold_scalp_futures = 0.06  # 35% → 6%
 
-  system_v3_1_stop_threshold_doom_spot = 0.24
-  system_v3_1_stop_threshold_doom_futures = 0.70
-  system_v3_1_stop_threshold_spot_rebuy = 0.47
-  system_v3_1_stop_threshold_futures_rebuy = 1.40
-  system_v3_1_stop_threshold_rapid_spot = 0.24
-  system_v3_1_stop_threshold_rapid_futures = 0.70
-  system_v3_1_stop_threshold_scalp_spot = 0.24
-  system_v3_1_stop_threshold_scalp_futures = 0.70
+  # [수정됨] system_v3_1 손절 임계값 강화
+  system_v3_1_stop_threshold_doom_spot = 0.07  # 24% → 7%
+  system_v3_1_stop_threshold_doom_futures = 0.12  # 70% → 12%
+  system_v3_1_stop_threshold_spot_rebuy = 0.12  # 47% → 12%
+  system_v3_1_stop_threshold_futures_rebuy = 0.20  # 140% → 20%
+  system_v3_1_stop_threshold_rapid_spot = 0.06  # 24% → 6%
+  system_v3_1_stop_threshold_rapid_futures = 0.10  # 70% → 10%
+  system_v3_1_stop_threshold_scalp_spot = 0.05  # 24% → 5%
+  system_v3_1_stop_threshold_scalp_futures = 0.08  # 70% → 8%
 
-  system_v3_2_stop_threshold_doom_spot = 0.12
-  system_v3_2_stop_threshold_doom_futures = 0.35
-  system_v3_2_stop_threshold_spot_rebuy = 0.48
-  system_v3_2_stop_threshold_futures_rebuy = 1.40
-  system_v3_2_stop_threshold_rapid_spot = 0.12
-  system_v3_2_stop_threshold_rapid_futures = 0.35
-  system_v3_2_stop_threshold_scalp_spot = 0.12
-  system_v3_2_stop_threshold_scalp_futures = 0.35
+  # [수정됨] system_v3_2 손절 임계값 강화
+  system_v3_2_stop_threshold_doom_spot = 0.05  # 12% → 5%
+  system_v3_2_stop_threshold_doom_futures = 0.08  # 35% → 8%
+  system_v3_2_stop_threshold_spot_rebuy = 0.10  # 48% → 10%
+  system_v3_2_stop_threshold_futures_rebuy = 0.15  # 140% → 15%
+  system_v3_2_stop_threshold_rapid_spot = 0.04  # 12% → 4%
+  system_v3_2_stop_threshold_rapid_futures = 0.07  # 35% → 7%
+  system_v3_2_stop_threshold_scalp_spot = 0.04  # 12% → 4%
+  system_v3_2_stop_threshold_scalp_futures = 0.06  # 35% → 6%
 
   system_v3_1_stake_multiplier = 0.50
   system_v3_1_rebuy_stakes_spot = [0.5, 0.5]
@@ -653,13 +665,13 @@ class NostalgiaForInfinityX7(IStrategy):
   # Scalp mode
   min_free_slots_scalp_mode = 1
 
-  # Grind mode
+  # [수정됨] Grind mode - 손절 강화, 익절 상향
   grind_mode_stake_multiplier_spot = [0.20, 0.30, 0.40, 0.50, 0.60, 0.70]
   grind_mode_stake_multiplier_futures = [0.20, 0.30, 0.40, 0.50]
-  grind_mode_first_entry_profit_threshold_spot = 0.018
-  grind_mode_first_entry_profit_threshold_futures = 0.018
-  grind_mode_first_entry_stop_threshold_spot = -0.20
-  grind_mode_first_entry_stop_threshold_futures = -0.20
+  grind_mode_first_entry_profit_threshold_spot = 0.025  # 1.8% → 2.5%
+  grind_mode_first_entry_profit_threshold_futures = 0.025  # 1.8% → 2.5%
+  grind_mode_first_entry_stop_threshold_spot = -0.08  # -20% → -8%
+  grind_mode_first_entry_stop_threshold_futures = -0.10  # -20% → -10%
   grind_mode_max_slots = 0
   grind_mode_coins = [
     "AAVE",
@@ -779,8 +791,8 @@ class NostalgiaForInfinityX7(IStrategy):
     "ZEC",
   ]
 
-  # Profit max thresholds
-  profit_max_thresholds = [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.05, 0.05]
+  # [수정됨] Profit max thresholds - 이익 실현 임계값 상향
+  profit_max_thresholds = [0.02, 0.02, 0.025, 0.025, 0.03, 0.03, 0.035, 0.035, 0.05, 0.05]
 
   # Max allowed buy "slippage", how high to buy on the candle
   max_slippage = 0.01
